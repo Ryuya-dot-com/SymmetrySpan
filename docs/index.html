@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f141d">
+  <title>Symmetry Span</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./task.js"></script>
+  <script defer src="./archive.js"></script>
+  <script defer src="./strings.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></symbol>
+  </svg>
+  <div id="progress" hidden></div>
+  <main>
+    <section id="home">
+      <div class="heading">
+        <h1>Symmetry Span</h1>
+        <div id="language" role="group" aria-label="Language / 言語">
+          <button type="button" lang="en" aria-pressed="true">English</button>
+          <button type="button" lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </div>
+      <p class="lead" data-text="lead"></p>
+      <form autocomplete="off">
+        <div class="card">
+          <label for="participant"><svg aria-hidden="true"><use href="#user"/></svg><span data-text="participant"></span></label>
+          <div class="field">
+            <input id="participant" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,31}" spellcheck="false" aria-describedby="id-help">
+            <button type="button" id="generate" class="plain"><svg aria-hidden="true"><use href="#refresh"/></svg></button>
+          </div>
+          <small id="id-help" data-text="idHelp"></small>
+        </div>
+        <details id="guide">
+          <summary>
+            <svg aria-hidden="true"><use href="#book"/></svg><span data-text="guide"></span>
+            <span class="duration" data-text="duration"></span>
+          </summary>
+          <h3 data-text="step1"></h3><p data-text="guide1"></p>
+          <h3 data-text="step2"></h3><p data-text="guide2"></p>
+          <h3 data-text="step3"></h3><p data-text="guide3"></p>
+          <p data-text="guide4"></p>
+        </details>
+        <div class="actions">
+          <button class="primary"><span data-text="start"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" id="demo"><svg aria-hidden="true"><use href="#play"/></svg><span data-text="tryDemo"></span></button>
+        </div>
+      </form>
+      <small class="note" data-text="note"></small>
+    </section>
+    <section id="stage" hidden tabindex="-1"></section>
+  </main>
+</body>
+</html>

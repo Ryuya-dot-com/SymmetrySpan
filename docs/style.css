@@ -1,0 +1,119 @@
+:root {
+  color-scheme:dark;
+  --card:#1e293b; --field:#171f2e; --border:#334155; --raised:#293548;
+  --ink:#f1f5f9; --text:#cbd5e1; --muted:#a4b2c7; --accent:#a5b4fc;
+  background:#0f141d; color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+* {box-sizing:border-box}
+[hidden],.symbols {display:none!important}
+body {margin:auto; width:min(100% - 40px,720px); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column}
+main {flex:1; display:grid; align-items:center; padding:32px 0}
+h1,h2,h3,p {margin:0}
+h1,h2 {line-height:1.25; letter-spacing:-.025em}
+h1 {font-size:38px}
+.heading,#language {display:flex; align-items:center}
+.heading {justify-content:space-between; margin-bottom:10px; gap:12px; flex-wrap:wrap}
+#language {padding:3px; background:var(--field); border:1px solid var(--border); border-radius:10px}
+#language button {font-size:14px; padding:0 14px; min-height:34px; background:transparent; border:0; border-radius:7px; color:var(--muted)}
+#language [aria-pressed="true"] {color:white; background:#4844be}
+#language button:hover {color:white}
+:lang(ja) {line-break:strict}
+#progress {font-variant-numeric:tabular-nums}
+#progress progress {appearance:none; border:none; border-radius:4px; overflow:hidden; width:min(72vw,340px); height:5px; background:var(--border)}
+progress::-webkit-progress-bar {background:var(--border)}
+progress::-webkit-progress-value {background:var(--accent)}
+progress::-moz-progress-bar {background:var(--accent)}
+h2 {font-size:29px; margin:6px 0 20px}
+h3 {font-size:16px; margin:16px 0 4px; color:var(--accent)}
+p {color:var(--text); text-wrap:pretty}
+.lead {font-size:17px; margin-bottom:28px}
+small {display:block; color:var(--muted); font-size:14px}
+.note {text-align:center; margin-top:16px}
+svg {width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+button,label,.field,summary,.actions {display:flex; align-items:center; gap:10px}
+button,input {font:inherit; color:inherit}
+button {
+  background:var(--raised); border:1px solid var(--border); border-radius:12px;
+  padding:0 26px; min-height:48px; justify-content:center; line-height:1.3;
+  font-weight:600; cursor:pointer; touch-action:manipulation;
+}
+button:disabled {opacity:.45; cursor:default}
+button:focus-visible,summary:focus-visible,.field:focus-within {outline:3px solid #818cf8; outline-offset:3px}
+button:hover:enabled {border-color:var(--accent)}
+.primary {background:linear-gradient(135deg,#4f46e5,#7c3aed); color:white; border:0}
+.primary:hover:enabled {filter:brightness(1.1)}
+.plain {background:none; padding:0 10px; color:var(--muted); min-height:40px; border:0}
+.plain:hover:enabled {color:var(--ink)}
+.actions {justify-content:center; flex-wrap:wrap; gap:14px; margin-top:28px}
+form .actions button {min-height:54px; padding:0 32px; font-size:17px}
+.card,.instructions,dl {background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px}
+label {font-size:18px; color:var(--accent); font-weight:600}
+.field,details {background:var(--field); border:1px solid var(--border); border-radius:10px}
+.field {margin:14px 0 8px; padding:4px 6px 4px 16px}
+input {min-width:0; flex:1; font:16px ui-monospace,monospace; letter-spacing:.03em; background:none; border:0; outline:none}
+details {margin-top:18px; border-radius:12px; padding:0 22px; font-size:15px}
+summary {list-style:none; color:var(--text); cursor:pointer; padding:15px 0; font-weight:550}
+summary::-webkit-details-marker {display:none}
+summary .duration {margin-left:auto; color:var(--muted); font-size:14px; font-weight:400}
+summary::after {content:""; width:7px; height:7px; border:solid var(--muted); border-width:0 2px 2px 0; transform:rotate(45deg); margin:0 3px 4px 8px}
+details[open] summary::after {transform:rotate(225deg); margin-bottom:-4px}
+details[open] summary {border-bottom:1px solid var(--border)}
+details p:last-child {margin:16px 0 20px}
+#progress {display:flex; flex-direction:column; justify-content:center; gap:7px; align-items:center; height:66px; font-size:14px; color:var(--muted)}
+body.running main {padding:16px 0}
+#stage {margin:auto; text-align:center; outline:none; width:min(100%,680px); font-size:17px}
+.eyebrow {font-size:15px; font-weight:600; color:var(--accent); overflow-wrap:anywhere}
+.instructions {border-left:4px solid #6366f1}
+.instructions p+p,.instructions small {margin-top:14px}
+.instructions b {color:var(--ink)}
+#stage>.primary {margin:26px auto 0}
+#stage .warn {color:#fca5a5}
+.board {
+  --side:min(336px,75vw,47vh); display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:1fr;
+  width:var(--side); height:var(--side); background:#222; border:2px solid #222;
+  gap:1px; margin:20px auto; padding:0; border-radius:0;
+}
+.board>* {border:0; border-radius:0; background:#fff; min-height:0; padding:0; min-width:0; font:600 24px system-ui}
+.board button:disabled {opacity:1}
+.board .red {background:#df241b; color:#fff}
+.board button:hover:enabled {background:#e6e6df}
+#stage .pattern {grid-template-columns:repeat(8,1fr); background:#646464; align-items:stretch}
+.pattern .black {background:#080808}
+.examples {display:flex; justify-content:center; gap:44px; margin:20px auto; font-size:14px}
+.examples .board {--side:min(128px,30vw,21vh); margin:6px auto}
+.stimulus,.recall {display:grid; grid-template-rows:54px auto 90px; align-items:center; justify-items:center}
+.stimulus>div:first-child,.prompt {font-weight:600; font-size:21px}
+.recall .actions {margin-top:16px}
+.choice button {width:140px; font-size:18px}
+dl {max-width:470px; margin:20px auto; padding:6px 22px; text-align:left; font-size:16px}
+dl div {display:flex; justify-content:space-between; gap:8px; padding:10px 0}
+dl div+div {border-top:1px solid var(--border)}
+dt {color:var(--text)}
+dd {font-weight:600; font-variant-numeric:tabular-nums; margin:0}
+@media(max-height:740px) {
+  .instructions {padding:16px 20px}
+  .examples {margin:12px auto}
+  #stage>.primary {margin-top:18px}
+}
+@media(max-width:560px) {
+  body {width:calc(100% - 28px)}
+  h1 {font-size:30px}
+  #language button {padding:0 9px}
+  .recall .actions button {padding:0 10px; gap:4px}
+  .card,.instructions {padding:16px}
+  details {padding:0 16px}
+  summary {display:grid; grid-template-columns:auto 1fr auto; row-gap:2px}
+  summary .duration {grid-area:2/2/3/4; margin:0; font-size:13px}
+  .actions {gap:8px}
+  .actions button,form .actions button {font-size:15px; padding:0 14px}
+  .examples {gap:18px}
+  .choice button {width:120px}
+  #stage {font-size:16px}
+}
+.downloads {margin-top:18px}
+#back {margin:12px auto 0}
+@media(max-height:760px) {
+  dl {margin:14px auto}
+  dl div {padding:7px 0}
+}
